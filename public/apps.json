@@ -92,24 +92,6 @@
       "kind": "a hero battle game"
     },
     {
-      "id": "headsmith",
-      "name": "Headsmith",
-      "url": "https://headsmith.shipvolta.com",
-      "icon": "/icons/headsmith.svg",
-      "category": "create",
-      "tagline": "Professional AI headshots from your selfies.",
-      "points": [
-        "Upload 8–12 selfies, get 40–200 studio headshots",
-        "20 styles: corporate, LinkedIn, doctor, lawyer…",
-        "Ready in about 15–30 minutes"
-      ],
-      "price": "From $29, one-time",
-      "listed": false,
-      "color": "#e9a92b",
-      "shot": "/shots/headsmith.webp",
-      "kind": "AI headshots"
-    },
-    {
       "id": "adsmith",
       "name": "AdSmith",
       "url": "https://adsmith.shipvolta.com",
@@ -122,7 +104,7 @@
         "Resize for Amazon, Etsy, Shopify and Instagram"
       ],
       "price": "Free to start · Pro $12/month",
-      "listed": false,
+      "listed": true,
       "color": "#5b3df5",
       "shot": "/shots/adsmith.webp",
       "kind": "product photos"
@@ -140,10 +122,28 @@
         "Remix, mash up and share"
       ],
       "price": "Free songs daily · Pro $10/month",
-      "listed": false,
+      "listed": true,
       "color": "#ff7a33",
       "shot": "/shots/songsmith.webp",
       "kind": "songs from an idea"
+    },
+    {
+      "id": "headsmith",
+      "name": "Headsmith",
+      "url": "https://headsmith.shipvolta.com",
+      "icon": "/icons/headsmith.svg",
+      "category": "create",
+      "tagline": "Professional AI headshots from your selfies.",
+      "points": [
+        "Upload 8–12 selfies, get 40–200 studio headshots",
+        "20 styles: corporate, LinkedIn, doctor, lawyer…",
+        "Ready in about 15–30 minutes"
+      ],
+      "price": "From $29, one-time",
+      "listed": false,
+      "color": "#e9a92b",
+      "shot": "/shots/headsmith.webp",
+      "kind": "AI headshots"
     },
     {
       "id": "tutoro",
