@@ -11,7 +11,7 @@
       "points": [
         "Share one link, people pick a free time",
         "Checks your calendar, so no double bookings",
-        "Meeting polls, reminders and time zones"
+        "Take payments for paid sessions"
       ],
       "price": "Free: unlimited event types · Standard $10/month",
       "listed": true,
@@ -28,7 +28,7 @@
       "tagline": "Forms people actually enjoy filling in.",
       "points": [
         "One question at a time, jump logic, themes",
-        "File uploads, signatures and hidden fields",
+        "Take payments, quizzes, uploads and signatures",
         "Charts, NPS, CSV export and webhooks"
       ],
       "price": "Free: unlimited forms · Pro $19/month",
@@ -45,8 +45,8 @@
       "category": "work",
       "tagline": "QR codes you can change after printing.",
       "points": [
-        "Logo, colours and shapes, PNG or SVG",
-        "Menus, Wi-Fi, contact cards, WhatsApp",
+        "Logo, colours, shapes and frames",
+        "Menus, links pages, coupons, Wi-Fi, WhatsApp",
         "Edit where it goes and see every scan"
       ],
       "price": "Free static codes · Pro $7/month",
@@ -118,7 +118,7 @@
       "tagline": "AI product photos that sell.",
       "points": [
         "Remove backgrounds in one click",
-        "Put products in AI scenes with real shadows",
+        "AI scenes, relighting and virtual models",
         "Resize for Amazon, Etsy, Shopify and Instagram"
       ],
       "price": "Free to start · Pro $12/month",
@@ -136,8 +136,8 @@
       "tagline": "Make a full song from an idea.",
       "points": [
         "Describe it, get vocals, music and lyrics",
-        "Or bring your own lyrics",
-        "Remix, mash up and share"
+        "A full song in about 40 seconds",
+        "Remix, extend, covers and stems"
       ],
       "price": "Free songs daily · Pro $10/month",
       "listed": true,
@@ -154,7 +154,7 @@
       "tagline": "Professional AI headshots from your selfies.",
       "points": [
         "Upload 8–12 selfies, get 40–200 studio headshots",
-        "20 styles: corporate, LinkedIn, doctor, lawyer…",
+        "20 styles, or pick your own outfit and background",
         "Ready in about 15–30 minutes"
       ],
       "price": "From $29, one-time",
