@@ -2,6 +2,96 @@
   "updated": "2026-12-23",
   "apps": [
     {
+      "id": "slotly",
+      "name": "Slotly",
+      "url": "https://slotly.shipvolta.com",
+      "icon": "/icons/slotly.svg",
+      "category": "work",
+      "tagline": "Scheduling without the back-and-forth.",
+      "points": [
+        "Share one link, people pick a free time",
+        "Checks your calendar, so no double bookings",
+        "Meeting polls, reminders and time zones"
+      ],
+      "price": "Free: unlimited event types · Standard $10/month",
+      "listed": true,
+      "color": "#137a5a",
+      "shot": "/shots/slotly.webp",
+      "kind": "Scheduling links"
+    },
+    {
+      "id": "formsmith",
+      "name": "Formsmith",
+      "url": "https://formsmith.shipvolta.com",
+      "icon": "/icons/formsmith.svg",
+      "category": "work",
+      "tagline": "Forms people actually enjoy filling in.",
+      "points": [
+        "One question at a time, jump logic, themes",
+        "File uploads, signatures and hidden fields",
+        "Charts, NPS, CSV export and webhooks"
+      ],
+      "price": "Free: unlimited forms · Pro $19/month",
+      "listed": true,
+      "color": "#6a4cf0",
+      "shot": "/shots/formsmith.webp",
+      "kind": "friendly forms"
+    },
+    {
+      "id": "honeycomb",
+      "name": "Honeycomb",
+      "url": "https://honeycomb.shipvolta.com",
+      "icon": "/icons/honeycomb.svg",
+      "category": "community",
+      "tagline": "Write, vote and earn on the Hive blockchain.",
+      "points": [
+        "Blog posts that earn HIVE and HBD",
+        "Vote, comment and follow writers",
+        "Invite-only community"
+      ],
+      "price": "Free",
+      "listed": true,
+      "color": "#e39a1f",
+      "shot": "/shots/honeycomb.webp",
+      "kind": "a community that pays writers"
+    },
+    {
+      "id": "aria",
+      "name": "Aria",
+      "url": "https://aria.shipvolta.com",
+      "icon": "/icons/aria.svg",
+      "category": "work",
+      "tagline": "Your personal AI assistant that gets things done.",
+      "points": [
+        "Searches and reads the web for you",
+        "Remembers what matters to you",
+        "Chrome extension included"
+      ],
+      "price": "Free",
+      "listed": true,
+      "color": "#2d3c8f",
+      "shot": "/shots/aria.webp",
+      "kind": "a personal AI assistant"
+    },
+    {
+      "id": "realm-of-valor",
+      "name": "Realm of Valor",
+      "url": "https://realm-of-valor.shipvolta.com",
+      "icon": "/icons/realm.jpg",
+      "category": "play",
+      "tagline": "A fantasy hero battle game in your browser.",
+      "points": [
+        "Collect and level up 23 heroes",
+        "6 chapters, bosses, arena and pets",
+        "Different costumes in every chapter"
+      ],
+      "price": "Free to play",
+      "listed": true,
+      "color": "#b0751c",
+      "shot": "/shots/realm-of-valor.webp",
+      "kind": "a hero battle game"
+    },
+    {
       "id": "headsmith",
       "name": "Headsmith",
       "url": "https://headsmith.shipvolta.com",
@@ -15,7 +105,9 @@
       ],
       "price": "From $29, one-time",
       "listed": false,
-      "color": "#e9a92b"
+      "color": "#e9a92b",
+      "shot": "/shots/headsmith.webp",
+      "kind": "AI headshots"
     },
     {
       "id": "adsmith",
@@ -31,7 +123,9 @@
       ],
       "price": "Free to start · Pro $12/month",
       "listed": false,
-      "color": "#5b3df5"
+      "color": "#5b3df5",
+      "shot": "/shots/adsmith.webp",
+      "kind": "product photos"
     },
     {
       "id": "songsmith",
@@ -47,39 +141,9 @@
       ],
       "price": "Free songs daily · Pro $10/month",
       "listed": false,
-      "color": "#ff7a33"
-    },
-    {
-      "id": "slotly",
-      "name": "Slotly",
-      "url": "https://slotly.shipvolta.com",
-      "icon": "/icons/slotly.svg",
-      "category": "work",
-      "tagline": "Scheduling without the back-and-forth.",
-      "points": [
-        "Share one link, people pick a free time",
-        "Google Calendar sync with Meet links",
-        "Meeting polls, reminders and time zones"
-      ],
-      "price": "Free: unlimited event types · Standard $10/month",
-      "listed": false,
-      "color": "#137a5a"
-    },
-    {
-      "id": "formsmith",
-      "name": "Formsmith",
-      "url": "https://formsmith.shipvolta.com",
-      "icon": "/icons/formsmith.svg",
-      "category": "work",
-      "tagline": "Forms people actually enjoy filling in.",
-      "points": [
-        "One question at a time, jump logic, themes",
-        "File uploads, signatures and hidden fields",
-        "Charts, NPS, CSV export and webhooks"
-      ],
-      "price": "Free: unlimited forms · Pro $19/month",
-      "listed": false,
-      "color": "#6a4cf0"
+      "color": "#ff7a33",
+      "shot": "/shots/songsmith.webp",
+      "kind": "songs from an idea"
     },
     {
       "id": "tutoro",
@@ -95,55 +159,9 @@
       ],
       "price": "Pay per lesson",
       "listed": false,
-      "color": "#1f5a50"
-    },
-    {
-      "id": "honeycomb",
-      "name": "Honeycomb",
-      "url": "https://honeycomb.shipvolta.com",
-      "icon": "/icons/honeycomb.svg",
-      "category": "community",
-      "tagline": "Write, vote and earn on the Hive blockchain.",
-      "points": [
-        "Blog posts that earn HIVE and HBD",
-        "Vote, comment and follow writers",
-        "Invite-only community"
-      ],
-      "price": "Free",
-      "listed": false,
-      "color": "#e39a1f"
-    },
-    {
-      "id": "aria",
-      "name": "Aria",
-      "url": "https://aria.shipvolta.com",
-      "icon": "/icons/aria.svg",
-      "category": "work",
-      "tagline": "Your personal AI assistant that gets things done.",
-      "points": [
-        "Searches and reads the web for you",
-        "Remembers what matters to you",
-        "Chrome extension included"
-      ],
-      "price": "Free",
-      "listed": false,
-      "color": "#2d3c8f"
-    },
-    {
-      "id": "realm-of-valor",
-      "name": "Realm of Valor",
-      "url": "https://realm-of-valor.shipvolta.com",
-      "icon": "/icons/realm.jpg",
-      "category": "play",
-      "tagline": "A fantasy hero battle game in your browser.",
-      "points": [
-        "Collect and level up 23 heroes",
-        "6 chapters, bosses, arena and pets",
-        "Different costumes in every chapter"
-      ],
-      "price": "Free to play",
-      "listed": false,
-      "color": "#b0751c"
+      "color": "#1f5a50",
+      "shot": "/shots/tutoro.webp",
+      "kind": "online tutors"
     }
   ]
 }
