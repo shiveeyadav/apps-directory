@@ -38,6 +38,24 @@
       "kind": "friendly forms"
     },
     {
+      "id": "qrsmith",
+      "name": "QRsmith",
+      "url": "https://qrsmith.shipvolta.com",
+      "icon": "/icons/qrsmith.svg",
+      "category": "work",
+      "tagline": "QR codes you can change after printing.",
+      "points": [
+        "Logo, colours and shapes, PNG or SVG",
+        "Menus, Wi-Fi, contact cards, WhatsApp",
+        "Edit where it goes and see every scan"
+      ],
+      "price": "Free static codes · Pro $7/month",
+      "listed": true,
+      "color": "#1f3fff",
+      "shot": "/shots/qrsmith.webp",
+      "kind": "QR codes"
+    },
+    {
       "id": "honeycomb",
       "name": "Honeycomb",
       "url": "https://honeycomb.shipvolta.com",
