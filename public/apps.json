@@ -1,41 +1,149 @@
 {
-  "updated": "2026-12-23",
-  "apps": [
-    { "id": "headsmith", "name": "Headsmith", "url": "https://headsmith.shipvolta.com", "icon": "/icons/headsmith.svg", "category": "create",
-      "tagline": "Professional AI headshots from your selfies.",
-      "points": ["Upload 8–12 selfies, get 40–200 studio headshots", "20 styles: corporate, LinkedIn, doctor, lawyer…", "Ready in about 15–30 minutes"],
-      "price": "From $29, one-time", "listed": false },
-    { "id": "adsmith", "name": "AdSmith", "url": "https://adsmith.shipvolta.com", "icon": "/icons/adsmith.svg", "category": "create",
-      "tagline": "AI product photos that sell.",
-      "points": ["Remove backgrounds in one click", "Put products in AI scenes with real shadows", "Resize for Amazon, Etsy, Shopify and Instagram"],
-      "price": "Free to start · Pro $12/month", "listed": false },
-    { "id": "songsmith", "name": "Songsmith", "url": "https://songsmith.shipvolta.com", "icon": "/icons/songsmith.svg", "category": "create",
-      "tagline": "Make a full song from an idea.",
-      "points": ["Describe it, get vocals, music and lyrics", "Or bring your own lyrics", "Remix, mash up and share"],
-      "price": "Free songs daily · Pro $10/month", "listed": false },
-    { "id": "slotly", "name": "Slotly", "url": "https://slotly.shipvolta.com", "icon": "/icons/slotly.svg", "category": "work",
-      "tagline": "Scheduling without the back-and-forth.",
-      "points": ["Share one link, people pick a free time", "Meeting polls, reminders and time zones", "Contacts and no-show tracking"],
-      "price": "Free plan · Standard $10/month", "listed": false },
-    { "id": "formsmith", "name": "Formsmith", "url": "https://formsmith.shipvolta.com", "icon": "/icons/formsmith.svg", "category": "work",
-      "tagline": "Forms people actually enjoy filling in.",
-      "points": ["One question at a time, jump logic, themes", "Templates for surveys, sign-ups and feedback", "Charts, NPS and CSV export"],
-      "price": "Free plan · Pro $19/month", "listed": false },
-    { "id": "tutoro", "name": "Tutoro", "url": "https://tutoro.shipvolta.com", "icon": "/icons/tutoro.svg", "category": "learn",
-      "tagline": "Tutors one-on-one or in small groups.",
-      "points": ["Languages, maths, coding and more", "Book a private lesson or join a group class", "Group classes cost less"],
-      "price": "Pay per lesson", "listed": false },
-    { "id": "honeycomb", "name": "Honeycomb", "url": "https://honeycomb.shipvolta.com", "icon": "/icons/honeycomb.svg", "category": "community",
-      "tagline": "Write, vote and earn on the Hive blockchain.",
-      "points": ["Blog posts that earn HIVE and HBD", "Vote, comment and follow writers", "Invite-only community"],
-      "price": "Free", "listed": false },
-    { "id": "aria", "name": "Aria", "url": "https://aria.shipvolta.com", "icon": "/icons/aria.svg", "category": "work",
-      "tagline": "Your personal AI assistant that gets things done.",
-      "points": ["Searches and reads the web for you", "Remembers what matters to you", "Chrome extension included"],
-      "price": "Free", "listed": false },
-    { "id": "realm-of-valor", "name": "Realm of Valor", "url": "https://realm-of-valor.shipvolta.com", "icon": "/icons/realm.jpg", "category": "play",
-      "tagline": "A fantasy hero battle game in your browser.",
-      "points": ["Collect and level up 23 heroes", "6 chapters, bosses, arena and pets", "Different costumes in every chapter"],
-      "price": "Free to play", "listed": false }
-  ]
+ "updated": "2026-12-23",
+ "apps": [
+  {
+   "id": "headsmith",
+   "name": "Headsmith",
+   "url": "https://headsmith.shipvolta.com",
+   "icon": "/icons/headsmith.svg",
+   "category": "create",
+   "tagline": "Professional AI headshots from your selfies.",
+   "points": [
+    "Upload 8–12 selfies, get 40–200 studio headshots",
+    "20 styles: corporate, LinkedIn, doctor, lawyer…",
+    "Ready in about 15–30 minutes"
+   ],
+   "price": "From $29, one-time",
+   "listed": false,
+   "color": "#e9a92b"
+  },
+  {
+   "id": "adsmith",
+   "name": "AdSmith",
+   "url": "https://adsmith.shipvolta.com",
+   "icon": "/icons/adsmith.svg",
+   "category": "create",
+   "tagline": "AI product photos that sell.",
+   "points": [
+    "Remove backgrounds in one click",
+    "Put products in AI scenes with real shadows",
+    "Resize for Amazon, Etsy, Shopify and Instagram"
+   ],
+   "price": "Free to start · Pro $12/month",
+   "listed": false,
+   "color": "#5b3df5"
+  },
+  {
+   "id": "songsmith",
+   "name": "Songsmith",
+   "url": "https://songsmith.shipvolta.com",
+   "icon": "/icons/songsmith.svg",
+   "category": "create",
+   "tagline": "Make a full song from an idea.",
+   "points": [
+    "Describe it, get vocals, music and lyrics",
+    "Or bring your own lyrics",
+    "Remix, mash up and share"
+   ],
+   "price": "Free songs daily · Pro $10/month",
+   "listed": false,
+   "color": "#ff7a33"
+  },
+  {
+   "id": "slotly",
+   "name": "Slotly",
+   "url": "https://slotly.shipvolta.com",
+   "icon": "/icons/slotly.svg",
+   "category": "work",
+   "tagline": "Scheduling without the back-and-forth.",
+   "points": [
+    "Share one link, people pick a free time",
+    "Meeting polls, reminders and time zones",
+    "Contacts and no-show tracking"
+   ],
+   "price": "Free plan · Standard $10/month",
+   "listed": false,
+   "color": "#137a5a"
+  },
+  {
+   "id": "formsmith",
+   "name": "Formsmith",
+   "url": "https://formsmith.shipvolta.com",
+   "icon": "/icons/formsmith.svg",
+   "category": "work",
+   "tagline": "Forms people actually enjoy filling in.",
+   "points": [
+    "One question at a time, jump logic, themes",
+    "Templates for surveys, sign-ups and feedback",
+    "Charts, NPS and CSV export"
+   ],
+   "price": "Free plan · Pro $19/month",
+   "listed": false,
+   "color": "#6a4cf0"
+  },
+  {
+   "id": "tutoro",
+   "name": "Tutoro",
+   "url": "https://tutoro.shipvolta.com",
+   "icon": "/icons/tutoro.svg",
+   "category": "learn",
+   "tagline": "Tutors one-on-one or in small groups.",
+   "points": [
+    "Languages, maths, coding and more",
+    "Book a private lesson or join a group class",
+    "Group classes cost less"
+   ],
+   "price": "Pay per lesson",
+   "listed": false,
+   "color": "#1f5a50"
+  },
+  {
+   "id": "honeycomb",
+   "name": "Honeycomb",
+   "url": "https://honeycomb.shipvolta.com",
+   "icon": "/icons/honeycomb.svg",
+   "category": "community",
+   "tagline": "Write, vote and earn on the Hive blockchain.",
+   "points": [
+    "Blog posts that earn HIVE and HBD",
+    "Vote, comment and follow writers",
+    "Invite-only community"
+   ],
+   "price": "Free",
+   "listed": false,
+   "color": "#e39a1f"
+  },
+  {
+   "id": "aria",
+   "name": "Aria",
+   "url": "https://aria.shipvolta.com",
+   "icon": "/icons/aria.svg",
+   "category": "work",
+   "tagline": "Your personal AI assistant that gets things done.",
+   "points": [
+    "Searches and reads the web for you",
+    "Remembers what matters to you",
+    "Chrome extension included"
+   ],
+   "price": "Free",
+   "listed": false,
+   "color": "#2d3c8f"
+  },
+  {
+   "id": "realm-of-valor",
+   "name": "Realm of Valor",
+   "url": "https://realm-of-valor.shipvolta.com",
+   "icon": "/icons/realm.jpg",
+   "category": "play",
+   "tagline": "A fantasy hero battle game in your browser.",
+   "points": [
+    "Collect and level up 23 heroes",
+    "6 chapters, bosses, arena and pets",
+    "Different costumes in every chapter"
+   ],
+   "price": "Free to play",
+   "listed": false,
+   "color": "#b0751c"
+  }
+ ]
 }
