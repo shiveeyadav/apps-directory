@@ -1,5 +1,5 @@
 // "More apps" menu for every Saint Michael app. Add one line to an app's page:
-//   <script src="https://apps.shipvolta.com/launcher.js" data-app="headsmith" defer></script>
+//   <script src="https://saintmichael-apps.shipvolta.com/launcher.js" data-app="headsmith" defer></script>
 // Options on the script tag: data-position="bottom-left|bottom-right|top-right" (default bottom-left),
 // data-offset="80" (px from the edge, e.g. to sit above a sticky footer), data-theme="dark" for dark apps.
 // Shows only apps that are listed in the directory, never the current one. Styles live in a shadow root,
