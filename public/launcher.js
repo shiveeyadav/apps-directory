@@ -45,6 +45,14 @@
     btn.onclick = () => set(panel.hidden); root.querySelector('.x').onclick = () => { set(false); btn.focus(); };
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
     document.addEventListener('click', e => { if (!panel.hidden && !e.composedPath().includes(host)) set(false); });
+    // Keep clear of the app's own buttons, tabs and text (bottom tab bars, sidebar links, chat boxes): move up until the spot is free
+    const busy = el => { for (let n = el, d = 0; n && n !== document.body && d < 6; n = n.parentElement, d++) { if (/^(A|BUTTON|INPUT|TEXTAREA|SELECT|LABEL|IMG|SVG|VIDEO|CANVAS)$/i.test(n.tagName) || n.getAttribute('role') === 'button' || n.onclick) return true;
+      if (d === 0 && [...n.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) return true; } return false; };
+    const pinned = el => { for (let n = el; n && n !== document.body; n = n.parentElement) { const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return true; } return innerHeight >= document.documentElement.scrollHeight - 2; }; // only things that stay on screen (bars, sidebars, full-height apps)
+    const clear = () => { const r = btn.getBoundingClientRect(), pts = [[r.left + 6, r.top - 6], [r.right - 6, r.top - 6], [r.left + 6, r.bottom + 6], [r.right - 6, r.bottom + 6], [r.left + r.width / 2, r.top + r.height / 2], [r.left - 4, r.top + r.height / 2], [r.right + 4, r.top + r.height / 2]];
+      return pts.every(([x, y]) => { const el = document.elementsFromPoint(x, y).find(e => e !== host && !host.contains(e)); return !el || el === document.body || el === document.documentElement || !pinned(el) || !busy(el); }); };
+    let off = OFF; const place = () => { if (!panel.hidden) return; for (off = OFF; off < OFF + 260; off += 8) { btn.style[v] = off + 'px'; if (clear()) break; } if (off >= OFF + 260) off = OFF, btn.style[v] = off + 'px'; panel.style[v] = (off + 46) + 'px'; };
+    place(); addEventListener('resize', place); setInterval(place, 2000);
   };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
