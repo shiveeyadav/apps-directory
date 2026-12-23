@@ -46,7 +46,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
     document.addEventListener('click', e => { if (!panel.hidden && !e.composedPath().includes(host)) set(false); });
     // Keep clear of the app's own buttons, tabs and text (bottom tab bars, sidebar links, chat boxes): move up until the spot is free
-    const busy = el => { for (let n = el, d = 0; n && n !== document.body && d < 6; n = n.parentElement, d++) { if (/^(A|BUTTON|INPUT|TEXTAREA|SELECT|LABEL|IMG|SVG|VIDEO|CANVAS)$/i.test(n.tagName) || n.getAttribute('role') === 'button' || n.onclick) return true;
+    const busy = el => { for (let n = el, d = 0; n && n !== document.body && d < 6; n = n.parentElement, d++) { if (/^(A|BUTTON|INPUT|TEXTAREA|SELECT|LABEL|IMG|SVG|VIDEO|CANVAS)$/i.test(n.tagName) || n.getAttribute('role') === 'button' || (n.onclick && n.offsetWidth * n.offsetHeight < 20000)) return true; // a big clickable area (a list or panel) is not a button
       if (d === 0 && [...n.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) return true; } return false; };
     const pinned = el => { for (let n = el; n && n !== document.body; n = n.parentElement) { const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return true; } return innerHeight >= document.documentElement.scrollHeight - 2; }; // only things that stay on screen (bars, sidebars, full-height apps)
     const clear = () => { const r = btn.getBoundingClientRect(), pts = [r.left - 4, r.left + 6, r.left + r.width / 2, r.right - 6, r.right + 4].flatMap(x => [r.top - 6, r.top + 6, r.top + r.height / 2, r.bottom - 6, r.bottom + 6].map(y => [x, y]));
