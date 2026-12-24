@@ -158,7 +158,7 @@
         "Ready in about 15–30 minutes"
       ],
       "price": "From $29, one-time",
-      "listed": false,
+      "listed": true,
       "color": "#e9a92b",
       "shot": "/shots/headsmith.webp",
       "kind": "AI headshots"
