@@ -88,7 +88,8 @@
       "price": "Free scan · from £4.99",
       "color": "#0f1b2d",
       "shot": "/shots/jobfit.webp",
-      "kind": "ATS resume checker"
+      "kind": "ATS resume checker",
+      "listed": true
     },
     {
       "id": "honeycomb",
