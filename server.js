@@ -3,9 +3,32 @@
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const PORT = +process.env.PORT || 3000, PUB = path.join(__dirname, 'public');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
+// ---------- status: every app is checked every 5 minutes; an e-mail goes out when one is down (twice in a row) and when it is back ----------
+const DATA_DIR = process.env.DATA_DIR || '', SF = DATA_DIR && path.join(DATA_DIR, 'status.json'), RESEND = process.env.RESEND_API_KEY || '', ALERT = (process.env.ALERT_EMAIL || '').split(',').map(s => s.trim()).filter(Boolean);
+const MAIL_FROM = process.env.MAIL_FROM || 'Saint Michael Status <onboarding@resend.dev>', EVERY = +process.env.CHECK_EVERY_MS || 5 * 60e3, KEEP = 7 * 288;
+let ST = {}; try { if (SF) ST = JSON.parse(fs.readFileSync(SF, 'utf8')); } catch (_) {}
+const saveST = () => { if (SF) try { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(SF + '.tmp', JSON.stringify(ST)); fs.renameSync(SF + '.tmp', SF); } catch (e) { console.error('status save', e.message); } };
+const targets = () => { let apps = []; try { apps = JSON.parse(fs.readFileSync(path.join(PUB, 'apps.json'), 'utf8')).apps; } catch (_) {}
+  const list = apps.map(a => ({ id: a.id, name: a.name, url: a.url, listed: !!a.listed }));
+  for (const u of (process.env.MONITOR_EXTRA || '').split(',').map(s => s.trim()).filter(Boolean)) { try { const h = new URL(u).host; list.push({ id: h, name: h, url: u, listed: false }); } catch (_) {} } return list; };
+async function mail(subject, text) { if (!RESEND || !ALERT.length) return; try { await fetch(process.env.RESEND_API || 'https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: MAIL_FROM, to: ALERT, subject, text }), signal: AbortSignal.timeout(15000) }); } catch (e) { console.error('alert mail', e.message); } }
+async function probe(url) { const t0 = Date.now(); try { const r = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'SaintMichaelStatus/1.0' } }); return { ok: r.status < 500, code: r.status, ms: Date.now() - t0 }; } catch (e) { return { ok: false, code: 0, ms: Date.now() - t0, err: String(e.cause && e.cause.code || e.name || e.message).slice(0, 40) }; } }
+async function checkAll() { const now = Date.now();
+  await Promise.all(targets().map(async t => { let r = await probe(t.url); if (!r.ok) { await new Promise(x => setTimeout(x, 5000)); r = await probe(t.url); } // one quick retry so a single blip is not an outage
+    const s = ST[t.id] = ST[t.id] || { h: [], down: false, fails: 0 }; s.name = t.name; s.url = t.url; s.listed = t.listed; s.last = { at: now, ...r };
+    s.h.push(r.ok ? Math.min(r.ms, 65000) : -1); if (s.h.length > KEEP) s.h.splice(0, s.h.length - KEEP);
+    if (r.ok) { if (s.down) { s.down = false; mail(`✅ ${t.name} is back up`, `${t.name} (${t.url}) answers again, ${r.ms} ms. It was down for about ${Math.round((now - s.since) / 60000)} minutes.`); } s.fails = 0; }
+    else { s.fails++; if (s.fails === 2 && !s.down) { s.down = true; s.since = now - EVERY; mail(`🔴 ${t.name} is down`, `${t.name} (${t.url}) did not answer properly twice in a row.\nLast result: ${r.code ? 'HTTP ' + r.code : r.err || 'no answer'}.\n\nCheck it on Shipvolta: https://shipvolta.com/dashboard`); } } }));
+  const ids = new Set(targets().map(t => t.id)); for (const k of Object.keys(ST)) if (!ids.has(k)) delete ST[k]; saveST(); }
+if (process.env.MONITOR !== '0') { setTimeout(() => checkAll().catch(e => console.error('status', e.message)), 20e3); setInterval(() => checkAll().catch(e => console.error('status', e.message)), EVERY); }
+const pct = (h, n) => { const x = h.slice(-n); return x.length ? x.filter(v => v >= 0).length / x.length * 100 : null; };
+const statusJson = () => Object.entries(ST).map(([id, s]) => ({ id, name: s.name, url: s.url, listed: s.listed, up: !s.down && !!(s.last && s.last.ok), down: s.down, last: s.last, day: pct(s.h, 288), week: pct(s.h, KEEP), recent: s.h.slice(-48) })).sort((a, b) => (b.listed - a.listed) || a.name.localeCompare(b.name));
+
 http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p === '/health') { res.writeHead(200); return res.end('ok'); }
+  if (p === '/status.json') { res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache', 'Access-Control-Allow-Origin': '*' }); return res.end(JSON.stringify({ checkedEvery: EVERY, apps: statusJson() })); }
+  if (p === '/status') p = '/status.html';
   if (p === '/' || !path.extname(p)) p = '/index.html';
   const f = path.join(PUB, path.normalize(p).replace(/^(\.\.[/\\])+/, ''));
   if (!f.startsWith(PUB) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }

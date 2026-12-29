@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status — Saint Michael Apps</title>
+<meta name="description" content="Is every Saint Michael app up? Checked every 5 minutes.">
+<meta name="theme-color" content="#101522">
+<link rel="icon" href="/icons/logo.svg">
+<style>
+:root{--ink:#121826;--mut:#5d6678;--line:#e3e6ee;--ok:#12a150;--bad:#e5484d;--warn:#d98b00;--bg:#f6f7fa}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}
+.w{max-width:860px;margin:0 auto;padding:40px 20px 70px}h1{font:800 2rem/1.1 'Bricolage Grotesque',system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+.sum{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0}.sum b{font-size:1.1rem}.dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--ok);box-shadow:0 0 0 4px rgba(18,161,80,.15)}.dot.bad{background:var(--bad);box-shadow:0 0 0 4px rgba(229,72,77,.15)}
+.list{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 20px;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.row a{color:var(--ink);font-weight:600;text-decoration:none}.row a:hover{text-decoration:underline}.meta{color:var(--mut);font-size:.85rem;text-align:right}
+.bars{grid-column:1/-1;display:flex;gap:2px;height:22px}.bars i{flex:1;border-radius:2px;background:var(--ok);opacity:.85}.bars i.x{background:var(--bad)}.bars i.s{background:var(--warn)}.bars i.n{background:var(--line)}
+.st{font-weight:700;font-size:.85rem}.st.up{color:var(--ok)}.st.down{color:var(--bad)}.foot{color:var(--mut);font-size:.85rem;margin-top:18px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.meta{text-align:left}}
+</style>
+</head>
+<body><div class="w">
+<a href="/" style="color:var(--mut);text-decoration:none;font-size:.9rem">← All apps</a>
+<h1>Status</h1><p style="color:var(--mut);margin:0">Every app is checked every 5 minutes.</p>
+<div class="sum" id="sum"><span class="dot"></span><b>Checking…</b></div>
+<div class="list" id="list"></div>
+<p class="foot" id="foot">Bars show the last 4 hours, one per check. Green is up, amber is slow (over 3 seconds), red is down.</p>
+</div>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const f = n => n == null ? '–' : (n >= 99.995 ? '100' : n.toFixed(2)) + '%';
+async function load() { let j; try { j = await (await fetch('/status.json', { cache: 'no-store' })).json(); } catch (e) { return; }
+  const apps = j.apps.filter(a => a.listed), down = apps.filter(a => a.down);
+  document.getElementById('sum').innerHTML = !apps.length ? '<span class="dot"></span><b>The first check runs a minute after start-up.</b>' : down.length ? `<span class="dot bad"></span><b>${down.length} ${down.length === 1 ? 'app is' : 'apps are'} having problems: ${down.map(a => esc(a.name)).join(', ')}</b>` : '<span class="dot"></span><b>All apps are up</b>';
+  document.getElementById('list').innerHTML = apps.map(a => { const r = a.recent || [], pad = Array(Math.max(0, 48 - r.length)).fill(null).concat(r);
+    return `<div class="row"><div><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a> <span class="st ${a.down ? 'down' : 'up'}">${a.down ? 'Down' : 'Up'}</span></div>
+    <div class="meta">${a.last ? (a.last.ok ? a.last.ms + ' ms' : (a.last.code ? 'HTTP ' + a.last.code : 'no answer')) : ''} · 24 h ${f(a.day)} · 7 days ${f(a.week)}</div>
+    <div class="bars" aria-label="Last checks">${pad.map(v => `<i class="${v == null ? 'n' : v < 0 ? 'x' : v > 3000 ? 's' : ''}"></i>`).join('')}</div></div>`; }).join('');
+  const last = Math.max(0, ...apps.map(a => a.last ? a.last.at : 0)); if (last) document.getElementById('foot').textContent = `Last checked ${new Date(last).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Bars show the last 4 hours, one per check. Green is up, amber is slow (over 3 seconds), red is down.`; }
+load(); setInterval(load, 60000);
+</script>
+</body></html>
