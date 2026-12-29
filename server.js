@@ -2,7 +2,7 @@
 // Zero dependencies. The list of apps lives in public/apps.json ("listed": true shows an app).
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const PORT = +process.env.PORT || 3000, PUB = path.join(__dirname, 'public');
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
+const MIME = { '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
 // ---------- status: every app is checked every 5 minutes; an e-mail goes out when one is down (twice in a row) and when it is back ----------
 const DATA_DIR = process.env.DATA_DIR || '', SF = DATA_DIR && path.join(DATA_DIR, 'status.json'), RESEND = process.env.RESEND_API_KEY || '', ALERT = (process.env.ALERT_EMAIL || '').split(',').map(s => s.trim()).filter(Boolean);
 const MAIL_FROM = process.env.MAIL_FROM || 'Saint Michael Status <onboarding@resend.dev>', EVERY = +process.env.CHECK_EVERY_MS || 5 * 60e3, KEEP = 7 * 288;
