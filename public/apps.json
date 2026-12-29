@@ -92,6 +92,24 @@
       "listed": true
     },
     {
+      "id": "signsmith",
+      "name": "Signsmith",
+      "url": "https://signsmith.shipvolta.com",
+      "icon": "/icons/signsmith.svg",
+      "category": "work",
+      "tagline": "Get any document signed online in minutes.",
+      "points": [
+        "Upload a PDF or make one from 26 templates",
+        "Signers sign on any phone, no account needed",
+        "Signed PDF with a full certificate of who signed"
+      ],
+      "price": "3 free a month · £1 a document",
+      "color": "#172554",
+      "shot": "/shots/signsmith.webp",
+      "kind": "e-signature",
+      "listed": true
+    },
+    {
       "id": "honeycomb",
       "name": "Honeycomb",
       "url": "https://honeycomb.shipvolta.com",
