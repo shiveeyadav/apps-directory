@@ -50,8 +50,14 @@
       if (d === 0 && [...n.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) return true; } return false; };
     const pinned = el => { for (let n = el; n && n !== document.body; n = n.parentElement) { const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return true; } return innerHeight >= document.documentElement.scrollHeight - 2; }; // only things that stay on screen (bars, sidebars, full-height apps)
     const clear = () => { const r = btn.getBoundingClientRect(), pts = [r.left - 4, r.left + 6, r.left + r.width / 2, r.right - 6, r.right + 4].flatMap(x => [r.top - 6, r.top + 6, r.top + r.height / 2, r.bottom - 6, r.bottom + 6].map(y => [x, y]));
-      return pts.every(([x, y]) => { const el = document.elementsFromPoint(x, y).find(e => e !== host && !host.contains(e)); return !el || el === document.body || el === document.documentElement || !pinned(el) || !busy(el); }); };
-    let off = OFF; const place = () => { if (!panel.hidden) return; for (off = OFF; off < OFF + 260; off += 8) { btn.style[v] = off + 'px'; if (clear()) break; } if (off >= OFF + 260) off = OFF, btn.style[v] = off + 'px'; panel.style[v] = (off + 46) + 'px'; };
+      return pts.filter(([x, y]) => { const el = document.elementsFromPoint(x, y).find(e => e !== host && !host.contains(e)); return el && el !== document.body && el !== document.documentElement && pinned(el) && busy(el); }).length; };
+    // try every height on the usual side, then the other side; take the first free spot, otherwise the one that covers least
+    const other = h === 'left' ? 'right' : 'left'; let off = OFF, side = h;
+    const place = () => { if (!panel.hidden) return; let best = null;
+      for (const sd of [h, other]) { btn.style[sd === h ? other : h] = 'auto'; btn.style[sd] = '16px';
+        for (let o = OFF; o < OFF + Math.min(420, innerHeight * 0.6); o += 8) { btn.style[v] = o + 'px'; const n = clear(); if (!best || n < best.n) best = { n, o, sd }; if (!n) break; } if (best.n === 0) break; }
+      off = best.o; side = best.sd; btn.style[side === h ? other : h] = 'auto'; btn.style[side] = '16px'; btn.style[v] = off + 'px';
+      panel.style[side === h ? other : h] = 'auto'; panel.style[side] = '16px'; panel.style[v] = (off + 46) + 'px'; };
     place(); addEventListener('resize', place); setInterval(place, 2000);
   };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
