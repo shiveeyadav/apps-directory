@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "apps": [
     {
       "id": "slotly",
@@ -226,11 +226,11 @@
       "tagline": "Tutors one-on-one or in small groups.",
       "points": [
         "Languages, maths, coding and more",
-        "Book a private lesson or join a group class",
-        "Group classes cost less"
+        "Private lessons, or cheaper group classes",
+        "Tutors: set your own price and keep 85%"
       ],
       "price": "Pay per lesson",
-      "listed": false,
+      "listed": true,
       "color": "#1f5a50",
       "shot": "/shots/tutoro.webp",
       "kind": "online tutors"
