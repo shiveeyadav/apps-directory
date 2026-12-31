@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "apps": [
     {
       "id": "slotly",
@@ -234,6 +234,24 @@
       "color": "#1f5a50",
       "shot": "/shots/tutoro.webp",
       "kind": "online tutors"
+    },
+    {
+      "id": "tradeyard",
+      "name": "Tradeyard",
+      "url": "https://tradeyard.shipvolta.com",
+      "icon": "/icons/tradeyard.svg",
+      "category": "work",
+      "tagline": "A UK marketplace where every seller is a verified UK company.",
+      "points": [
+        "Sellers checked with Companies House",
+        "Flat £5 shipping per seller, however much you buy",
+        "List products one by one or upload a spreadsheet"
+      ],
+      "price": "Free to buy and to sell",
+      "color": "#16402e",
+      "shot": "/shots/tradeyard.webp",
+      "kind": "marketplace",
+      "listed": true
     }
   ]
 }
