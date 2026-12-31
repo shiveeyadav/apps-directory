@@ -19,7 +19,14 @@ function gateway() { if (process.env.MONITOR_VIA) return process.env.MONITOR_VIA
 const GW = gateway();
 function probeVia(url, t0) { return new Promise(ok => { const u = new URL(url); const q = https.request({ host: GW, port: 443, path: u.pathname + u.search, method: 'GET', servername: u.hostname, headers: { Host: u.host, 'User-Agent': 'SaintMichaelStatus/1.0' }, timeout: 15000 }, r => { r.resume(); ok({ ok: r.statusCode < 500, code: r.statusCode, ms: Date.now() - t0, via: 'gateway' }); });
   q.on('timeout', () => q.destroy(new Error('timeout'))); q.on('error', e => ok({ ok: false, code: 0, ms: Date.now() - t0, err: String(e.code || e.message).slice(0, 40) })); q.end(); }); }
-async function probe(url) { const t0 = Date.now(); try { const r = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(8000), headers: { 'User-Agent': 'SaintMichaelStatus/1.0' } }); return { ok: r.status < 500, code: r.status, ms: Date.now() - t0 }; } catch (e) { const err = String(e.cause && e.cause.code || e.name || e.message).slice(0, 40); if (GW) return probeVia(url, Date.now()); return { ok: false, code: 0, ms: Date.now() - t0, err }; } }
+// On Shipvolta every app runs as container sv-app-<name> on the same Docker network, so it can also be asked directly.
+const INTERNAL = process.env.MONITOR_INTERNAL || 'http://sv-app-{id}:3000';
+async function get(url, host) { const t0 = Date.now(); try { const r = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(8000), headers: { 'User-Agent': 'SaintMichaelStatus/1.0', ...(host ? { 'X-Forwarded-Host': host } : {}) } }); return { ok: r.status < 500, code: r.status, ms: Date.now() - t0 }; } catch (e) { return { ok: false, code: 0, ms: Date.now() - t0, err: String(e.cause && e.cause.code || e.name || e.message).slice(0, 40) }; } }
+async function probe(url, id) { let r = await get(url); if (r.ok || r.code) return r;
+  const u = new URL(url), m = u.hostname.match(/^([a-z0-9-]+)\.shipvolta\.com$/), name = m ? m[1] : null;
+  if (name && name !== 'www' && INTERNAL !== 'off') { const r2 = await get(INTERNAL.replace('{id}', name) + u.pathname, u.host); if (r2.ok || r2.code) return { ...r2, via: 'internal' }; }
+  if (GW) { const r3 = await probeVia(url, Date.now()); if (r3.ok || r3.code) return r3; }
+  return r; }
 async function checkAll() { const now = Date.now(), T = targets();
   const R = await Promise.all(T.map(async t => { let r = await probe(t.url); if (!r.ok) { await new Promise(x => setTimeout(x, 5000)); r = await probe(t.url); } return r; })); // one quick retry so a single blip is not an outage
   // every app failing with no HTTP answer at all means this monitor is cut off, not that every app is down: don't alert
