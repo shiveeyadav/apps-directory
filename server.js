@@ -12,14 +12,25 @@ const targets = () => { let apps = []; try { apps = JSON.parse(fs.readFileSync(p
   const list = apps.map(a => ({ id: a.id, name: a.name, url: a.url, listed: !!a.listed }));
   for (const u of (process.env.MONITOR_EXTRA || '').split(',').map(s => s.trim()).filter(Boolean)) { try { const h = new URL(u).host; list.push({ id: h, name: h, url: u, listed: false }); } catch (_) {} } return list; };
 async function mail(subject, text) { if (!RESEND || !ALERT.length) return; try { await fetch(process.env.RESEND_API || 'https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: MAIL_FROM, to: ALERT, subject, text }), signal: AbortSignal.timeout(15000) }); } catch (e) { console.error('alert mail', e.message); } }
-async function probe(url) { const t0 = Date.now(); try { const r = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'SaintMichaelStatus/1.0' } }); return { ok: r.status < 500, code: r.status, ms: Date.now() - t0 }; } catch (e) { return { ok: false, code: 0, ms: Date.now() - t0, err: String(e.cause && e.cause.code || e.name || e.message).slice(0, 40) }; } }
-async function checkAll() { const now = Date.now();
-  await Promise.all(targets().map(async t => { let r = await probe(t.url); if (!r.ok) { await new Promise(x => setTimeout(x, 5000)); r = await probe(t.url); } // one quick retry so a single blip is not an outage
+// Inside a container on the same server, an app's own public address can time out (no "hairpin" route). Then the check goes
+// to the server's gateway (or MONITOR_VIA) with the right host name, over HTTPS with the real certificate check.
+const https = require('https');
+function gateway() { if (process.env.MONITOR_VIA) return process.env.MONITOR_VIA; try { const l = fs.readFileSync('/proc/net/route', 'utf8').split('\n').map(x => x.trim().split(/\s+/)).find(c => c[1] === '00000000'); if (l) { const h = l[2]; return [6, 4, 2, 0].map(i => parseInt(h.slice(i, i + 2), 16)).join('.'); } } catch (_) {} return ''; }
+const GW = gateway();
+function probeVia(url, t0) { return new Promise(ok => { const u = new URL(url); const q = https.request({ host: GW, port: 443, path: u.pathname + u.search, method: 'GET', servername: u.hostname, headers: { Host: u.host, 'User-Agent': 'SaintMichaelStatus/1.0' }, timeout: 15000 }, r => { r.resume(); ok({ ok: r.statusCode < 500, code: r.statusCode, ms: Date.now() - t0, via: 'gateway' }); });
+  q.on('timeout', () => q.destroy(new Error('timeout'))); q.on('error', e => ok({ ok: false, code: 0, ms: Date.now() - t0, err: String(e.code || e.message).slice(0, 40) })); q.end(); }); }
+async function probe(url) { const t0 = Date.now(); try { const r = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(8000), headers: { 'User-Agent': 'SaintMichaelStatus/1.0' } }); return { ok: r.status < 500, code: r.status, ms: Date.now() - t0 }; } catch (e) { const err = String(e.cause && e.cause.code || e.name || e.message).slice(0, 40); if (GW) return probeVia(url, Date.now()); return { ok: false, code: 0, ms: Date.now() - t0, err }; } }
+async function checkAll() { const now = Date.now(), T = targets();
+  const R = await Promise.all(T.map(async t => { let r = await probe(t.url); if (!r.ok) { await new Promise(x => setTimeout(x, 5000)); r = await probe(t.url); } return r; })); // one quick retry so a single blip is not an outage
+  // every app failing with no HTTP answer at all means this monitor is cut off, not that every app is down: don't alert
+  if (T.length > 2 && R.every(r => !r.ok && !r.code)) { console.error('status: no app answered at all, skipping this round (monitor network?)'); checkAll.blind = now; return; }
+  checkAll.blind = 0;
+  T.forEach((t, i) => { const r = R[i];
     const s = ST[t.id] = ST[t.id] || { h: [], down: false, fails: 0 }; s.name = t.name; s.url = t.url; s.listed = t.listed; s.last = { at: now, ...r };
     s.h.push(r.ok ? Math.min(r.ms, 65000) : -1); if (s.h.length > KEEP) s.h.splice(0, s.h.length - KEEP);
     if (r.ok) { if (s.down) { s.down = false; mail(`✅ ${t.name} is back up`, `${t.name} (${t.url}) answers again, ${r.ms} ms. It was down for about ${Math.round((now - s.since) / 60000)} minutes.`); } s.fails = 0; }
-    else { s.fails++; if (s.fails === 2 && !s.down) { s.down = true; s.since = now - EVERY; mail(`🔴 ${t.name} is down`, `${t.name} (${t.url}) did not answer properly twice in a row.\nLast result: ${r.code ? 'HTTP ' + r.code : r.err || 'no answer'}.\n\nCheck it on Shipvolta: https://shipvolta.com/dashboard`); } } }));
-  const ids = new Set(targets().map(t => t.id)); for (const k of Object.keys(ST)) if (!ids.has(k)) delete ST[k]; saveST(); }
+    else { s.fails++; if (s.fails === 2 && !s.down) { s.down = true; s.since = now - EVERY; mail(`🔴 ${t.name} is down`, `${t.name} (${t.url}) did not answer properly twice in a row.\nLast result: ${r.code ? 'HTTP ' + r.code : r.err || 'no answer'}.\n\nCheck it on Shipvolta: https://shipvolta.com/dashboard`); } } });
+  const ids = new Set(T.map(t => t.id)); for (const k of Object.keys(ST)) if (!ids.has(k)) delete ST[k]; saveST(); }
 if (process.env.MONITOR !== '0') { setTimeout(() => checkAll().catch(e => console.error('status', e.message)), 20e3); setInterval(() => checkAll().catch(e => console.error('status', e.message)), EVERY); }
 const pct = (h, n) => { const x = h.slice(-n); return x.length ? x.filter(v => v >= 0).length / x.length * 100 : null; };
 const statusJson = () => Object.entries(ST).map(([id, s]) => ({ id, name: s.name, url: s.url, listed: s.listed, up: !s.down && !!(s.last && s.last.ok), down: s.down, last: s.last, day: pct(s.h, 288), week: pct(s.h, KEEP), recent: s.h.slice(-48) })).sort((a, b) => (b.listed - a.listed) || a.name.localeCompare(b.name));
