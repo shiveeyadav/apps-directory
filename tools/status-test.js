@@ -6,7 +6,7 @@ http.createServer((q, r) => { let b = ''; q.on('data', d => b += d); q.on('end',
 http.createServer((q, r) => { r.writeHead(200); r.end('fine'); }).listen(4872);
 http.createServer((q, r) => { r.writeHead(flaky ? 503 : 200); r.end('x'); }).listen(4873);
 const D = '/tmp/status-test'; fs.rmSync(D, { recursive: true, force: true });
-const srv = spawn('node', [path.join(__dirname, '..', 'server.js')], { env: { ...process.env, PORT: 4870, DATA_DIR: D, RESEND_API_KEY: 'x', RESEND_API: 'http://localhost:4871/', ALERT_EMAIL: 'me@test.com', CHECK_EVERY_MS: 1500, MONITOR_EXTRA: 'http://localhost:4872/,http://localhost:4873/' }, stdio: 'ignore' });
+const srv = spawn('node', [path.join(__dirname, '..', 'server.js')], { env: { ...process.env, PORT: 4870, DATA_DIR: D, RESEND_API_KEY: 'x', RESEND_API: 'http://localhost:4871/', ALERT_EMAIL: 'me@test.com', CHECK_EVERY_MS: 1500, MONITOR_VIA: 'off', MONITOR_INTERNAL: 'off', MONITOR_EXTRA: 'http://localhost:4872/,http://localhost:4873/' }, stdio: 'ignore' });
 const get = async () => (await (await fetch('http://localhost:4870/status.json')).json()).apps;
 (async () => { await new Promise(r => setTimeout(r, 34000));
   let a = await get(), up = a.find(x => x.url.includes('4872')), fl = a.find(x => x.url.includes('4873'));

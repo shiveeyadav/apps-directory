@@ -15,7 +15,7 @@ async function mail(subject, text) { if (!RESEND || !ALERT.length) return; try {
 // Inside a container on the same server, an app's own public address can time out (no "hairpin" route). Then the check goes
 // to the server's gateway (or MONITOR_VIA) with the right host name, over HTTPS with the real certificate check.
 const https = require('https');
-function gateway() { if (process.env.MONITOR_VIA) return process.env.MONITOR_VIA; try { const l = fs.readFileSync('/proc/net/route', 'utf8').split('\n').map(x => x.trim().split(/\s+/)).find(c => c[1] === '00000000'); if (l) { const h = l[2]; return [6, 4, 2, 0].map(i => parseInt(h.slice(i, i + 2), 16)).join('.'); } } catch (_) {} return ''; }
+function gateway() { if (process.env.MONITOR_VIA) return process.env.MONITOR_VIA === 'off' ? '' : process.env.MONITOR_VIA; try { const l = fs.readFileSync('/proc/net/route', 'utf8').split('\n').map(x => x.trim().split(/\s+/)).find(c => c[1] === '00000000'); if (l) { const h = l[2]; return [6, 4, 2, 0].map(i => parseInt(h.slice(i, i + 2), 16)).join('.'); } } catch (_) {} return ''; }
 const GW = gateway();
 function probeVia(url, t0) { return new Promise(ok => { const u = new URL(url); const q = https.request({ host: GW, port: 443, path: u.pathname + u.search, method: 'GET', servername: u.hostname, headers: { Host: u.host, 'User-Agent': 'SaintMichaelStatus/1.0' }, timeout: 15000 }, r => { r.resume(); ok({ ok: r.statusCode < 500, code: r.statusCode, ms: Date.now() - t0, via: 'gateway' }); });
   q.on('timeout', () => q.destroy(new Error('timeout'))); q.on('error', e => ok({ ok: false, code: 0, ms: Date.now() - t0, err: String(e.code || e.message).slice(0, 40) })); q.end(); }); }
