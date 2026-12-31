@@ -45,7 +45,7 @@ const statusJson = () => Object.entries(ST).map(([id, s]) => ({ id, name: s.name
 http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p === '/health') { res.writeHead(200); return res.end('ok'); }
-  if (p === '/status.json') { res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache', 'Access-Control-Allow-Origin': '*' }); return res.end(JSON.stringify({ checkedEvery: EVERY, apps: statusJson() })); }
+  if (p === '/status.json') { res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache', 'Access-Control-Allow-Origin': '*' }); return res.end(JSON.stringify({ checkedEvery: EVERY, paused: !!checkAll.blind, pausedSince: checkAll.blind || 0, apps: statusJson() })); }
   if (p === '/status') p = '/status.html';
   if (p === '/' || !path.extname(p)) p = '/index.html';
   const f = path.join(PUB, path.normalize(p).replace(/^(\.\.[/\\])+/, ''));
